@@ -26,7 +26,8 @@ def windows(students: List[Dict], n_q: int):
     return np.array(X), np.array(Q), np.array(Y), np.array(M, bool)
 
 
-def train_predict(train, test, n_q: int, seed: int = 0, epochs: int = 20, hidden: int = 100, lr: float = 1e-3):
+def train_predict(train, test, n_q: int, seed: int = 0, epochs: int = 20, hidden: int = 100, lr: float = 1e-3,
+                  save_to=None):
     import torch
     torch.manual_seed(seed); np.random.seed(seed)
     dev = "cpu"
@@ -58,4 +59,13 @@ def train_predict(train, test, n_q: int, seed: int = 0, epochs: int = 20, hidden
     m.eval()
     with torch.no_grad():
         p = torch.sigmoid(m(Xte).gather(2, Qte.unsqueeze(-1)).squeeze(-1))
+    if save_to is not None:
+        import json
+        from pathlib import Path
+        Path(save_to).mkdir(parents=True, exist_ok=True)
+        from safetensors.torch import save_file
+        save_file({k: v.contiguous() for k, v in m.state_dict().items()}, str(Path(save_to) / "model.safetensors"))
+        Path(save_to, "config.json").write_text(json.dumps({"architecture": "DKT (embedding -> LSTM -> linear)",
+            "n_skills": n_q, "hidden": hidden, "input_id": "skill + n_skills * correct", "window": WINDOW,
+            "epochs": epochs, "seed": seed, "lr": lr, "dropout": 0.2}, indent=1))
     return p[Mte].numpy(), Yte[Mte].numpy()
