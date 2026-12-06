@@ -1,6 +1,6 @@
 [project]
 name = "learnpath"
-version = "0.1.0"
+version = "0.2.0"
 description = "Knowledge-tracing baselines on ASSISTments 2009 and STATICS 2011: how much knowing the student helps"
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "scikit-learn"]

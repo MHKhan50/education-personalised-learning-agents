@@ -3,7 +3,7 @@
 **A tutoring system decides the next exercise from its guess of whether the student will get it right. How much of
 that guess comes from the exercise, how much from practice on the skill, and how much from the student?**
 
-Version `0.1.0` · Python 3.9+ · numpy, scipy, scikit-learn · CPU, about 2 minutes
+Version `0.2.0` · Python 3.9+ · numpy, scipy, scikit-learn, PyTorch (DKT) · CPU: counts about 2 minutes, DKT about 40 minutes
 
 ## Data
 Two real tutor logs, in the preprocessed train/test split published with DKVMN (Zhang et al., 2017, WWW; MIT),
@@ -24,6 +24,7 @@ answers only.
 | student | the student's own running correct rate |
 | PFA | skill difficulty plus earlier successes and failures on this skill (Pavlik, Cen and Koedinger, 2009) |
 | PFA + student | PFA plus the student's earlier successes and failures on all skills (general ability) |
+| DKT | an LSTM that reads the student's whole answer history (Piech et al., 2015); 100 hidden units, windows of 200 answers |
 
 ## Results
 AUC on the test students (higher is better). Interval: bootstrap over test students.
@@ -35,6 +36,9 @@ AUC on the test students (higher is better). Interval: bootstrap over test stude
 | student | 0.682 | 0.610 |
 | PFA | 0.715 | 0.796 |
 | **PFA + student** | **0.734** | **0.818** |
+| DKT, single seed (3 seeds) | 0.820 (0.820–0.820) | 0.830 (0.829–0.830) |
+| **DKT, 3 seeds averaged** | **0.826** | **0.835** |
+| DKT (3 seeds) minus PFA + student | +0.092 | +0.017 |
 | PFA + student minus PFA | +0.016 to +0.021 | +0.015 to +0.028 |
 | PFA minus skill | +0.083 to +0.109 | −0.000 to +0.000 |
 
@@ -53,19 +57,24 @@ AUC by the answer's position in the student's sequence, PFA + student vs PFA:
    difficulty carries almost everything (0.796).
 2. **Knowing the student always helps, by about two AUC points**, in both courses and at every stage of the
    sequence, including the first five answers. The general-ability signal builds up quickly.
-3. **These simple models set the bar.** Published deep knowledge-tracing models report about 0.82 on ASSISTments
-   2009 and 0.84 on STATICS on the same split (DKVMN paper). The gap shows how much a learned memory of the student
-   adds beyond counts, which is the question for a personalised-learning agent.
+3. **A learned memory of the student adds a lot in one course and little in the other.** DKT beats the best count
+   model by 9 AUC points on ASSISTments (0.826 against 0.734) but by under 2 on STATICS (0.835 against 0.818). In
+   ASSISTments the order and mix of skills a student meets carries information that success and failure counts lose;
+   in STATICS, where item difficulty already explains most of the signal, there is little left to learn.
+4. **The DKT result matches the literature.** The DKVMN paper reports DKT at 0.805 (ASSISTments 2009) and 0.802
+   (STATICS), and DKVMN at 0.816 and 0.828, on the same data. This run's single seeds (0.820 and 0.830) are in that
+   range; the three seeds differ by less than 0.001, so the gap to the count models is not noise.
 
 **Limits.** Two datasets and one split each; ASSISTments 2009 has known duplicate rows in the original release (this
 uses the cleaned "updated" version); AUC measures ranking, not whether the next exercise was a good choice for the
-student; no deep model is trained here.
+student; DKT was not tuned (one setting, 20 epochs), so its numbers are a floor for deep models, not a ceiling.
 
 ## Run
 ```bash
-bash scripts/run.sh
+bash scripts/run.sh          # count models
+bash scripts/run_dkt_mac.sh  # deep knowledge tracing, 3 seeds (needs PyTorch)
 ```
-Output: `results/summary.json`.
+Output: `results/summary.json`, `results/dkt_summary.json`.
 
 ## Related work
 - Pavlik, Cen and Koedinger (2009). Performance factors analysis: a new alternative to knowledge tracing. AIED.
