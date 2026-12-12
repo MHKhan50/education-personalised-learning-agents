@@ -44,6 +44,8 @@ AUC on the test students (higher is better). Interval: bootstrap over test stude
 | PFA + student minus PFA | +0.016 to +0.021 | +0.015 to +0.028 |
 | PFA minus skill | +0.083 to +0.109 | −0.000 to +0.000 |
 
+![AUC by knowledge-tracing model](figures/knowledge_tracing_auc.png)
+
 AUC by the answer's position in the student's sequence, PFA + student vs PFA:
 
 | Answers so far | ASSISTments: n, PFA → +student | STATICS: n, PFA → +student |
