@@ -1,5 +1,7 @@
 # Personalised Learning: How Much Does Knowing the Student Help?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128648.svg)](https://doi.org/10.5281/zenodo.25128648)
+
 **A tutoring system decides the next exercise from its guess of whether the student will get it right. How much of
 that guess comes from the exercise, how much from practice on the skill, and how much from the student?**
 
