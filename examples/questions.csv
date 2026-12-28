@@ -1,0 +1,25 @@
+question_id,skill,text
+Q00,variables,variables question 1
+Q01,variables,variables question 2
+Q02,variables,variables question 3
+Q03,variables,variables question 4
+Q10,selection (if),selection (if) question 1
+Q11,selection (if),selection (if) question 2
+Q12,selection (if),selection (if) question 3
+Q13,selection (if),selection (if) question 4
+Q20,loops,loops question 1
+Q21,loops,loops question 2
+Q22,loops,loops question 3
+Q23,loops,loops question 4
+Q30,arrays,arrays question 1
+Q31,arrays,arrays question 2
+Q32,arrays,arrays question 3
+Q33,arrays,arrays question 4
+Q40,functions,functions question 1
+Q41,functions,functions question 2
+Q42,functions,functions question 3
+Q43,functions,functions question 4
+Q50,SQL SELECT,SQL SELECT question 1
+Q51,SQL SELECT,SQL SELECT question 2
+Q52,SQL SELECT,SQL SELECT question 3
+Q53,SQL SELECT,SQL SELECT question 4

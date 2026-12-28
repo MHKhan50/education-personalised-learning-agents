@@ -1,0 +1,109 @@
+student,skill,correct
+ali,variables,1
+ali,variables,1
+ali,selection (if),1
+ali,selection (if),1
+ali,loops,0
+ali,loops,1
+ali,arrays,1
+ali,arrays,0
+ali,functions,1
+ali,functions,1
+ali,SQL SELECT,0
+ali,SQL SELECT,1
+ali,variables,1
+ali,variables,1
+ali,selection (if),1
+ali,selection (if),1
+ali,loops,0
+ali,loops,0
+ali,arrays,0
+ali,arrays,0
+ali,functions,0
+ali,functions,1
+ali,SQL SELECT,1
+ali,SQL SELECT,1
+ali,variables,1
+ali,variables,1
+ali,selection (if),0
+ali,selection (if),1
+ali,loops,0
+ali,loops,0
+ali,arrays,0
+ali,arrays,0
+ali,functions,0
+ali,functions,0
+ali,SQL SELECT,1
+ali,SQL SELECT,0
+sara,variables,1
+sara,variables,1
+sara,selection (if),1
+sara,selection (if),1
+sara,loops,0
+sara,loops,1
+sara,arrays,0
+sara,arrays,1
+sara,functions,0
+sara,functions,1
+sara,SQL SELECT,1
+sara,SQL SELECT,1
+sara,variables,1
+sara,variables,1
+sara,selection (if),1
+sara,selection (if),0
+sara,loops,0
+sara,loops,0
+sara,arrays,0
+sara,arrays,1
+sara,functions,0
+sara,functions,0
+sara,SQL SELECT,1
+sara,SQL SELECT,1
+sara,variables,1
+sara,variables,1
+sara,selection (if),1
+sara,selection (if),1
+sara,loops,1
+sara,loops,1
+sara,arrays,0
+sara,arrays,0
+sara,functions,1
+sara,functions,0
+sara,SQL SELECT,1
+sara,SQL SELECT,1
+hamza,variables,1
+hamza,variables,0
+hamza,selection (if),0
+hamza,selection (if),1
+hamza,loops,0
+hamza,loops,1
+hamza,arrays,0
+hamza,arrays,0
+hamza,functions,0
+hamza,functions,0
+hamza,SQL SELECT,1
+hamza,SQL SELECT,0
+hamza,variables,1
+hamza,variables,1
+hamza,selection (if),1
+hamza,selection (if),1
+hamza,loops,1
+hamza,loops,1
+hamza,arrays,0
+hamza,arrays,1
+hamza,functions,1
+hamza,functions,0
+hamza,SQL SELECT,1
+hamza,SQL SELECT,0
+hamza,variables,0
+hamza,variables,1
+hamza,selection (if),1
+hamza,selection (if),1
+hamza,loops,0
+hamza,loops,0
+hamza,arrays,0
+hamza,arrays,0
+hamza,functions,0
+hamza,functions,0
+hamza,SQL SELECT,1
+hamza,SQL SELECT,0
