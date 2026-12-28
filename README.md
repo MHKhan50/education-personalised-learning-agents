@@ -104,6 +104,14 @@ Output: `results/summary.json`, `results/dkt_summary.json`.
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The datasets keep their own terms of use; please cite them as above.
 
+## Limits
+
+- Mastery estimates come from past answers only; a student who learned something outside the app looks weaker than
+  they are until they answer a few questions.
+- Models were trained on public tutoring logs (not Pakistani or UK classrooms); the plan is a suggestion for a tutor,
+  not a grade.
+- Parent notes are short summaries; a teacher should read them before they are sent.
+
 ## Authors
 
 **Muzammal Hussain**
