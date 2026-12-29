@@ -23,6 +23,14 @@ session is filled from the practise zone, closest to 0.70 first, plus one review
 progress note for parents is printed in English or Roman Urdu. The example log is made up (an SQA National 5
 Computing-style skill list); the thresholds are teaching conventions, not fitted values.
 
+### In a tuition academy's system
+
+The same estimate (PFA + student with the starting values above) runs in the tuition academy system of
+[Masmatix Business Suite](https://github.com/MHKhan50/masmatix-business-suite): a teacher enters each student's
+right answers out of the questions on a topic test, and the progress panel places every tested topic as doing well,
+practising, go over again, or not enough tests yet, with a short note for parents in Roman Urdu or English that the
+teacher reads before sending.
+
 ## Data
 Two real tutor logs, in the preprocessed train/test split published with DKVMN (Zhang et al., 2017, WWW; MIT),
 downloaded from the authors' GitHub repository and not committed:
