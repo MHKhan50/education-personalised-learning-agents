@@ -109,6 +109,10 @@ Output: `results/summary.json`, `results/dkt_summary.json`.
 - Piech et al. (2015). Deep knowledge tracing. NeurIPS.
 - Zhang, Shi, King and Yeung (2017). Dynamic key-value memory networks for knowledge tracing. WWW.
 
+## Datasets, models and demos
+
+- Knowledge-tracing model (Hugging Face): <https://huggingface.co/MHkhan50/dkt-knowledge-tracing-assist2009-statics2011>
+
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The datasets keep their own terms of use; please cite them as above.
 
