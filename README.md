@@ -140,3 +140,22 @@ Code: MIT. See `CITATION.cff`. The datasets keep their own terms of use; please 
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Classroom tools
+
+```bash
+python -m learnpath.classroom_cli class --answers examples/answers.csv --skills-from examples/questions.csv --hide-names --out out
+python -m learnpath.classroom_cli homework --kind binary --students ali,sara,omar
+python -m learnpath.classroom_cli check --exercise grade --code answer.py
+python -m learnpath.classroom_cli topics --syllabus sqa_n5_computing
+```
+
+- review dates per skill by spaced repetition (each right answer stretches the gap, a wrong one resets it)
+- a short first quiz for a new student, one question per skill across the syllabus
+- topic lists for SQA National 5 Computing Science and Pakistan's Matric and FSc mathematics and physics
+- Python exercises checked automatically in a separate process with a time limit
+- generated practice (binary, bitmap storage, quadratics, kinematics) that recognises common mistakes and gives a
+  hint, mock tests weighted like a paper, homework with different numbers for each student, and marking
+- weak topics, a weekly plan, a weekly parent report in English or Roman Urdu, a class dashboard in the four project
+  colours, the students who need help, and a warning when a student has too few answers to trust
+- names can be replaced by pseudonyms in anything shared; everything runs offline
