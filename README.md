@@ -135,6 +135,15 @@ Code: MIT. See `CITATION.cff`. The datasets keep their own terms of use; please 
   not a grade.
 - Parent notes are short summaries; a teacher should read them before they are sent.
 
+### Command line
+
+```bash
+pip install -e .
+learnpath --help
+```
+
+`learnpath` is installed as a command; the page (`app.py` or `start.command`) works as before.
+
 ## Authors
 
 **Muzammal Hussain**

@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 hf_model/
 ui-runs/
+*.egg-info/
