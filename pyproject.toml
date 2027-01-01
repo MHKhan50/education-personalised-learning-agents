@@ -13,3 +13,4 @@ testpaths = ["tests"]
 
 [project.scripts]
 learnpath = "learnpath.classroom_cli:main"
+learnpath-mcp = "learnpath.mcp_server:main"
