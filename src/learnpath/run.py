@@ -29,8 +29,8 @@ def main(argv=None):
     for name in D.SETS:
         ds = D.load(name, a.data); tr, te = rows(ds["train"]), rows(ds["test"])
         P = predict_all(tr, te); y = te[:, 7]
-        r = {"train_students": len(ds["train"]), "test_students": len(ds["test"]), "test_answers": int(len(te)),
-             "skills_or_items": int(len(np.unique(np.r_[tr[:, 2], te[:, 2]]))), "correct_rate": float(y.mean()),
+        r = {"train_students": len(ds["train"]), "test_students": len(ds["test"]), "test_answers": len(te),
+             "skills_or_items": len(np.unique(np.r_[tr[:, 2], te[:, 2]])), "correct_rate": float(y.mean()),
              "auc": {m: float(roc_auc_score(y, p)) for m, p in P.items()}, "auc_by_attempt": {}}
         for lo, hi in BUCKETS:
             k = (te[:, 1] >= lo) & (te[:, 1] < hi)

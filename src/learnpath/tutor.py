@@ -144,7 +144,7 @@ def plan(model: Model, student: str, bank: List[Dict], n: int = 8) -> Dict:
 
 def note(pl: Dict, lang: str = "en") -> str:
     t = NOTE[lang]
-    nm = lambda z: ", ".join(s for s, _ in pl["zones"].get(z, [])) or t["none"]  # noqa: E731
+    nm = lambda z: ", ".join(s for s, _ in pl["zones"].get(z, [])) or t["none"]
     return "\n".join([t["head"].format(s=pl["student"]), f"- {t['mastered']}: {nm('mastered')}",
                       f"- {t['practise']}: {nm('practise')}", f"- {t['teach']}: {nm('teach')}",
                       f"- {t['next']}: " + (", ".join(sorted({q['skill'] for q in pl['next']})) or t["none"])])

@@ -28,7 +28,7 @@ def main(argv=None):
             ps.append(p); print(f"{name} seed {seed}: AUC {roc_auc_score(y, p):.4f}", flush=True)
         ens = np.mean(ps, 0)
         res[name] = {"seed_auc": [float(roc_auc_score(y, p)) for p in ps], "ensemble_auc": float(roc_auc_score(y, ens)),
-                     "n_test_answers": int(len(y)), "pfa_student_auc": base.get(name, {}).get("auc", {}).get("pfa_student")}
+                     "n_test_answers": len(y), "pfa_student_auc": base.get(name, {}).get("auc", {}).get("pfa_student")}
         print(name, json.dumps(res[name]), flush=True)
     Path(a.out, "dkt_summary.json" if not a.save else "dkt_summary_saved.json").write_text(json.dumps(res, indent=1))
 

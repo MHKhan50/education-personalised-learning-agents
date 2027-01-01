@@ -18,8 +18,9 @@ def test_long_sequences_are_cut():
 
 def test_dkt_learns_a_simple_pattern():
     torch = pytest.importorskip("torch")
-    from learnpath.dkt import train_predict
     from sklearn.metrics import roc_auc_score
+
+    from learnpath.dkt import train_predict
     rng = np.random.default_rng(0)
     def pop(n):
         return [{"q": rng.integers(1, 4, 30).tolist(), "a": [int(rng.random() < .9)] * 30 if rng.random() < .5
